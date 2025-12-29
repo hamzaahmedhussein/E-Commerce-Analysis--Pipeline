@@ -14,17 +14,15 @@
 
 ## 🏗 Data Architecture
 The pipeline follows a modern **Lakehouse** architecture, leveraging **S3** for storage decoupling and **Snowflake** for high-performance warehousing.
-
 ```mermaid
 graph LR
-    A[PostgreSQL\n(Transactional DB)] -->|Extract| B(Apache Airflow)
-    B -->|Load Raw| C[AWS S3\n(Raw Layer)]
-    C -->|Transform| D[Apache Spark\n(PySpark)]
-    D -->|Load Gold| E[AWS S3\n(Gold Layer)]
-    E -->|Copy Into| F[Snowflake\n(Data Warehouse)]
-    F -->|Visualize| G[Tableau\n(Dashboard)]
+    A["PostgreSQL<br>(Transactional DB)"] -->|Extract| B(Apache Airflow)
+    B -->|Load Raw| C["AWS S3<br>(Raw Layer)"]
+    C -->|Transform| D["Apache Spark<br>(PySpark)"]
+    D -->|Load Gold| E["AWS S3<br>(Gold Layer)"]
+    E -->|Copy Into| F["Snowflake<br>(Data Warehouse)"]
+    F -->|Visualize| G["Tableau<br>(Dashboard)"]
 ```
-
 ---
 
 ## 🛠 Tech Stack & Impact
