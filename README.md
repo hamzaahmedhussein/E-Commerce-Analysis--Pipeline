@@ -8,7 +8,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 ## 📌 Summary
-**E-Commerce Analysis** is a **ELT** pipeline where I **cleaned and modeled** raw data, and then **analyzed** it to provide a bussiness insights for the e-commerce market. 
+**E-Commerce Analysis Project** is a **ELT** pipeline where I **cleaned and modeled** raw data, and then **analyzed** it to provide business insights for the e-commerce market. 
 
 ---
 
