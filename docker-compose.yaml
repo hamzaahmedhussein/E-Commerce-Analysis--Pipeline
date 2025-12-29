@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # 1. The Database
+  postgres_source:
+    image: postgres:13
+    container_name: olist_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: olist_retail_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data_source:/data_source
+    networks:
+      - data_network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U admin -d olist_retail_db" ]
+      interval: 5s
+      retries: 5
+
+  # 2. The One-Time Loader
+  data_seeder:
+    image: python:3.12
+    container_name: olist_seeder
+    volumes:
+      - ./data_source:/data_source
+      - ./seed_postgres.py:/app/seed_postgres.py
+    depends_on:
+      postgres_source:
+        condition: service_healthy
+    networks:
+      - data_network
+    environment:
+      # Crucial: We use the service name 'postgres_source' as the host
+      DATABASE_URL: postgresql://admin:password123@postgres_source:5432/olist_retail_db
+    # Installs libs and runs script automatically
+    command: >
+      sh -c "pip install pandas sqlalchemy psycopg2-binary && python /app/seed_postgres.py"
+
+# Define the external network
+networks:
+  data_network:
+    external: true

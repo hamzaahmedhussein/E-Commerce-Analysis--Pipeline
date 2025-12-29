@@ -1,0 +1,9 @@
+# Ignore sensitive files
+.env
+.DS_Store
+__pycache__/
+logs/
+plugins/
+data_source/
+*.csv
+*.parquet
